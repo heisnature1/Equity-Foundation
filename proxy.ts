@@ -13,9 +13,12 @@ import { NextResponse, type NextRequest } from "next/server";
 export async function proxy(request: NextRequest) {
   const { hostname, pathname } = request.nextUrl;
 
-  // Keep the apex domain as a permanent alias for the canonical www host.
-  // DNS and the domain assignment still need to be configured with the host.
-  if (hostname === "equitybridgefoundation.org") {
+  // Keep alternate production hosts as permanent aliases for the canonical
+  // www host. DNS and domain assignments still need to be configured in Vercel.
+  if (
+    hostname === "equitybridgefoundation.org" ||
+    hostname === "equity-foundation.vercel.app"
+  ) {
     const canonicalUrl = request.nextUrl.clone();
     canonicalUrl.hostname = "www.equitybridgefoundation.org";
     canonicalUrl.protocol = "https:";
