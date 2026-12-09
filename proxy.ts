@@ -11,6 +11,22 @@ import { NextResponse, type NextRequest } from "next/server";
  * `middleware.ts` was renamed). The function is exported as `proxy`.
  */
 export async function proxy(request: NextRequest) {
+  const { hostname, pathname } = request.nextUrl;
+
+  // Keep the apex domain as a permanent alias for the canonical www host.
+  // DNS and the domain assignment still need to be configured with the host.
+  if (hostname === "equitybridgefoundation.org") {
+    const canonicalUrl = request.nextUrl.clone();
+    canonicalUrl.hostname = "www.equitybridgefoundation.org";
+    canonicalUrl.protocol = "https:";
+    return NextResponse.redirect(canonicalUrl, 308);
+  }
+
+  // Only the admin workspace needs Supabase session refresh and route guards.
+  if (!pathname.startsWith("/admin")) {
+    return NextResponse.next();
+  }
+
   let response = NextResponse.next({ request });
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -43,8 +59,6 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const { pathname } = request.nextUrl;
-
   // Protect the admin workspace (but never the sign-in screen itself).
   const isAdminRoute = pathname.startsWith("/admin") && pathname !== "/admin/login";
   if (isAdminRoute && !user) {
@@ -66,14 +80,8 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Scope the proxy to the admin workspace only.
-  //
-  // It previously ran on every route, so every public page view made a
-  // round-trip to the Supabase auth server to refresh a session those pages
-  // never use — they read with the anonymous client. On a small Supabase plan
-  // that traffic exhausts the auth rate limit and a real admin then cannot
-  // sign in ("Request rate limit reached"). Only /admin needs a session, so
-  // only /admin is matched; an admin still gets a refreshed session the moment
-  // they return to the workspace.
-  matcher: ["/admin/:path*"],
+  // Run on page requests so the apex-to-www redirect applies site-wide, while
+  // excluding Next.js internals and assets. Supabase session refresh remains
+  // limited to /admin inside the proxy function above.
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };
