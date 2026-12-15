@@ -7,9 +7,12 @@ import KnowYourRightsPortal, {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Know Your Rights | Plain-Language Legal Guides Ghana",
+  title: "Know Your Rights — Plain-Language Legal Guides Ghana",
   description:
     "Authoritative statutory guides, emergency bail procedures, tenancy rules, and institutional contact directories designed to help citizens, families, and workers understand their rights across Ghana.",
+  alternates: {
+    canonical: "/know-your-rights",
+  },
 };
 
 export default async function KnowYourRightsPage() {

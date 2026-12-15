@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-shell";
+
+export const metadata: Metadata = {
+  title: "Terms of Use",
+  description:
+    "Website terms governing public information and lawful use of the Equity Bridge Foundation website.",
+  alternates: {
+    canonical: "/terms-of-use",
+  },
+};
 
 export default function TermsOfUsePage() {
   return (

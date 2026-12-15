@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-shell";
+
+export const metadata: Metadata = {
+  title: "Accessibility Statement",
+  description:
+    "Equity Bridge Foundation's commitment to keyboard navigation, readable design, and accessible public legal information.",
+  alternates: {
+    canonical: "/accessibility-statement",
+  },
+};
 
 export default function AccessibilityStatementPage() {
   return (

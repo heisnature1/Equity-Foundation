@@ -5,9 +5,12 @@ import { getPublishedCollection } from "@/lib/public-content";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Advocacy & Systemic Reform | Equity Bridge Foundation",
+  title: "Advocacy & Systemic Reform",
   description:
     "Evidence-based advocacy, public-interest campaigns, and constitutional monitoring protecting fundamental rights in Ghana.",
+  alternates: {
+    canonical: "/advocacy",
+  },
 };
 
 export default async function AdvocacyPage() {

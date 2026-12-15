@@ -5,9 +5,12 @@ import { getPublishedPageContent } from "@/lib/public-content";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Legal Help & Pro Bono Intake | Equity Bridge Foundation",
+  title: "Legal Help & Pro Bono Intake",
   description:
     "Confidential pro bono legal aid and triage intake for women, indigent citizens, and vulnerable communities across Ghana.",
+  alternates: {
+    canonical: "/legal-help",
+  },
 };
 
 type LegalHelpContent = {

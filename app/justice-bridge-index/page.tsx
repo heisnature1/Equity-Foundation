@@ -5,9 +5,12 @@ import { JusticeBridgePortal, type Edition } from "@/components/justice-bridge-p
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Justice Bridge Index — Empirical Research & Civic Data | Equity Bridge Foundation",
+  title: "Justice Bridge Index — Empirical Research & Civic Data",
   description:
     "An empirical quarterly research publication examining institutional remedies, public legal literacy, and systemic access to justice across all 16 administrative regions of Ghana.",
+  alternates: {
+    canonical: "/justice-bridge-index",
+  },
 };
 
 export default async function JusticeBridgeIndexPage() {

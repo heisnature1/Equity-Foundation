@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Scale,
@@ -26,6 +27,28 @@ import {
   getPublishedPageContent,
   type HomeContent,
 } from "@/lib/public-content";
+import { contactDetails, organization } from "@/lib/site-data";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
+
+function cleanStructuredDataValue(value?: string | null) {
+  const trimmed = value?.trim();
+  return trimmed && !trimmed.startsWith("[") ? trimmed : undefined;
+}
+
+function normalizeGhanaPhone(value?: string | null) {
+  const cleaned = cleanStructuredDataValue(value);
+  if (!cleaned) return undefined;
+  const digits = cleaned.replace(/[\s()-]/g, "");
+  if (/^0\d{9}$/.test(digits)) {
+    return `+233${digits.slice(1)}`;
+  }
+  return cleaned;
+}
 
 const pillars = [
   {
@@ -280,7 +303,7 @@ export default async function Home() {
   ]);
 
   const organizationName =
-    siteSettings?.organization_name || "Equity Bridge Foundation";
+    siteSettings?.organization_name || organization.name;
   const heroEyebrow = homeContent.heroEyebrow || organizationName;
   const heroTitle =
     homeContent.heroTitle || "Bridging the Gap Between Rights and Justice.";
@@ -289,8 +312,74 @@ export default async function Home() {
     siteSettings?.mission ||
     "Equity Bridge Foundation works to improve access to justice for women and underprivileged communities in Ghana through legal aid, advocacy, and public legal education.";
 
+  const siteUrl = organization.domain.replace(/\/+$/, "");
+  const contactEmail = cleanStructuredDataValue(
+    siteSettings?.email || contactDetails.email,
+  );
+  const contactPhone = normalizeGhanaPhone(
+    siteSettings?.phone || contactDetails.phone,
+  );
+  const contactAddress = cleanStructuredDataValue(
+    siteSettings?.address || contactDetails.address,
+  );
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "NGO",
+        "@id": `${siteUrl}/#organization`,
+        name: organizationName,
+        url: siteUrl,
+        logo: `${siteUrl}/icon.png`,
+        description: siteSettings?.mission || organization.mission,
+        ...(contactEmail ? { email: contactEmail } : {}),
+        ...(contactPhone ? { telephone: contactPhone } : {}),
+        ...(contactAddress
+          ? {
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: contactAddress,
+                addressCountry: "GH",
+              },
+            }
+          : {}),
+        areaServed: {
+          "@type": "Country",
+          name: "Ghana",
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "legal aid intake and inquiries",
+          url: `${siteUrl}/contact`,
+          ...(contactEmail ? { email: contactEmail } : {}),
+          ...(contactPhone ? { telephone: contactPhone } : {}),
+          areaServed: "GH",
+          availableLanguage: "en",
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        url: siteUrl,
+        name: organizationName,
+        description: siteSettings?.tagline || organization.tagline,
+        inLanguage: "en-GH",
+        publisher: {
+          "@id": `${siteUrl}/#organization`,
+        },
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <section className="hero">
         <DottedSurface
           size={10}

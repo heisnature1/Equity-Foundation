@@ -5,9 +5,12 @@ import AboutPortal from "@/components/about-portal";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "About Us | Institutional Profile & Mandate | Equity Bridge Foundation",
+  title: "About Us — Institutional Profile & Mandate",
   description:
     "Learn about Equity Bridge Foundation: our pro bono legal clinic, constitutional advocacy, empirical Justice Bridge Index research, and institutional governance across Ghana.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 type AboutContent = {
