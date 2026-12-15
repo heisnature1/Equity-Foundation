@@ -937,7 +937,7 @@ main {
   box-shadow: none;
 }
 
-/* Full-bleed 3D gavel hero background layer & responsive split framing */
+/* Full-bleed centered 3D gavel hero background layer */
 .hero-gavel-layer {
   position: absolute;
   inset: 0;
@@ -950,18 +950,18 @@ main {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    ellipse 42% 58% at 74% 52%,
+    ellipse 48% 58% at 50% 54%,
     hsl(41 72% 72% / 0.28) 0%,
-    hsl(38 58% 82% / 0.14) 42%,
+    hsl(38 58% 82% / 0.14) 44%,
     transparent 74%
   );
 }
 
 .hero-gavel-layer.is-fallback .hero-gavel-glow {
   background: radial-gradient(
-    ellipse 46% 52% at 74% 52%,
-    hsl(38 62% 62% / 0.22) 0%,
-    hsl(30 45% 42% / 0.08) 45%,
+    ellipse 50% 54% at 50% 54%,
+    hsl(38 62% 62% / 0.2) 0%,
+    hsl(30 45% 42% / 0.07) 46%,
     transparent 75%
   );
 }
@@ -976,17 +976,67 @@ main {
   pointer-events: none;
 }
 
+/* Soft centered ivory readability veil so the centered headline stays crisp over the centered gavel */
 .hero-gavel-overlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    hsl(42 35% 98% / 0.96) 0%,
-    hsl(42 34% 97% / 0.9) 34%,
-    hsl(42 30% 96% / 0.45) 50%,
-    hsl(42 26% 95% / 0) 68%
-  );
+  background:
+    radial-gradient(
+      ellipse 44% 36% at 50% 44%,
+      hsl(42 36% 98% / 0.56) 0%,
+      hsl(42 32% 97% / 0.34) 55%,
+      hsl(42 28% 96% / 0.08) 82%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      hsl(42 35% 98% / 0.28) 0%,
+      transparent 20%,
+      transparent 82%,
+      hsl(42 22% 94% / 0.36) 100%
+    );
+}
+
+.hero--with-gavel .hero__frame {
+  align-items: center;
+}
+
+.hero--with-gavel .hero__content {
+  max-width: 55rem;
+  text-align: center;
+}
+
+.hero--with-gavel .eyebrow,
+.hero--with-gavel h1,
+.hero--with-gavel .hero__lede,
+.hero--with-gavel .hero__proof p {
+  text-shadow:
+    0 1px 18px hsl(42 40% 98% / 0.92),
+    0 0 8px hsl(42 40% 98% / 0.85);
+}
+
+.hero--with-gavel .hero__lede {
+  margin-inline: auto;
+  color: var(--brand-ink-soft);
+}
+
+.hero--with-gavel .hero__actions {
+  justify-content: center;
+}
+
+.hero--with-gavel .hero__proof {
+  justify-content: center;
+  width: min(100%, 35rem);
+}
+
+.hero--with-gavel .hero__meta {
+  justify-content: center;
+}
+
+.hero--with-gavel .hero__meta-pill {
+  background: hsl(42 42% 97% / 0.72);
+  border-color: hsl(45 62% 48% / 0.38);
 }
 
 .hero-gavel-sound {
@@ -1000,7 +1050,7 @@ main {
   padding: 0.48rem 0.9rem;
   border-radius: 999px;
   border: 1px solid hsl(45 62% 45% / 0.36);
-  background: hsl(42 40% 98% / 0.78);
+  background: hsl(42 40% 98% / 0.84);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--brand-ink);
@@ -1034,66 +1084,14 @@ main {
   color: var(--brand-gold-deep);
 }
 
-@media (min-width: 900px) {
-  .hero--with-gavel .hero__frame {
-    align-items: flex-start;
-  }
-
-  .hero--with-gavel .hero__content {
-    max-width: min(37rem, 48vw);
-    text-align: left;
-  }
-
-  .hero--with-gavel .hero__lede {
-    margin-inline: 0;
-  }
-
-  .hero--with-gavel .hero__actions {
-    justify-content: flex-start;
-  }
-
-  .hero--with-gavel .hero__proof {
-    justify-content: flex-start;
-    width: min(100%, 30rem);
-  }
-
-  .hero--with-gavel .hero__proof-line:first-child {
-    flex: 0 0 2rem;
-  }
-
-  .hero--with-gavel .hero__proof p {
-    text-align: left;
-  }
-
-  .hero--with-gavel .hero__meta {
-    justify-content: flex-start;
-  }
-}
-
 @media (max-width: 899px) {
-  .hero--with-gavel {
-    align-items: flex-end;
-    padding-top: clamp(13rem, 40svh, 21rem);
-    padding-bottom: clamp(3.5rem, 9vw, 4.5rem);
-  }
-
-  .hero-gavel-glow {
-    background: radial-gradient(
-      ellipse 88% 44% at 50% 24%,
-      hsl(41 72% 72% / 0.3) 0%,
-      hsl(38 58% 82% / 0.14) 44%,
-      transparent 76%
-    );
-  }
-
   .hero-gavel-overlay {
-    background: linear-gradient(
-      180deg,
-      hsl(42 35% 98% / 0.08) 0%,
-      hsl(42 35% 98% / 0) 36%,
-      hsl(42 32% 96% / 0.78) 50%,
-      hsl(42 28% 95% / 0.96) 64%,
-      hsl(42 22% 94% / 0.99) 100%
+    background: radial-gradient(
+      ellipse 78% 42% at 50% 48%,
+      hsl(42 36% 98% / 0.6) 0%,
+      hsl(42 32% 97% / 0.36) 58%,
+      hsl(42 28% 96% / 0.08) 86%,
+      transparent 100%
     );
   }
 
