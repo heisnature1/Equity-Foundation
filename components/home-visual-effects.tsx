@@ -21,3 +21,8 @@ export const AnimatedGradientBackground = dynamic(
   () => import("@/components/ui/animated-gradient-background"),
   { ssr: false },
 );
+
+export const GavelBackground = dynamic(
+  () => import("@/components/ui/gavel-background"),
+  { ssr: false },
+);
