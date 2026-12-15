@@ -21,6 +21,7 @@ import {
   AnimatedGradientBackground,
   BeamsBackground,
   DottedSurface,
+  GavelBackground,
 } from "@/components/home-visual-effects";
 import {
   getPublicSiteSettings,
@@ -380,15 +381,8 @@ export default async function Home() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <section className="hero">
-        <DottedSurface
-          size={10}
-          opacity={0.92}
-          sizeAttenuation={true}
-          vertexColors={true}
-          waveAmplitude={14}
-          waveSpeed={0.02}
-        />
+      <section className="hero hero--with-gavel">
+        <GavelBackground />
         <div className="container hero__frame">
           <div className="hero__content">
             <p className="eyebrow">{heroEyebrow}</p>
