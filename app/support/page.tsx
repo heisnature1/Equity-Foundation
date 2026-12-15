@@ -5,9 +5,12 @@ import { getPublicSiteSettings } from "@/lib/public-content";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Support Our Work | Equity Bridge Foundation",
+  title: "Support Our Work",
   description:
     "Support verified pro bono legal aid, constitutional rights oversight, and public legal education across Ghana.",
+  alternates: {
+    canonical: "/support",
+  },
 };
 
 export default async function SupportPage() {

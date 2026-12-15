@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-shell";
+
+export const metadata: Metadata = {
+  title: "Legal Aid Disclaimer",
+  description:
+    "Important notice on the scope of Equity Bridge Foundation's public legal information and pro bono intake process.",
+  alternates: {
+    canonical: "/legal-aid-disclaimer",
+  },
+};
 
 export default function LegalAidDisclaimerPage() {
   return (

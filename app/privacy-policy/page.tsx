@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-shell";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "Public privacy notice explaining how Equity Bridge Foundation minimizes data collection and protects confidential legal-aid submissions.",
+  alternates: {
+    canonical: "/privacy-policy",
+  },
+};
 
 export default function PrivacyPolicyPage() {
   return (

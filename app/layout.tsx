@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Libre_Baskerville, Manrope } from "next/font/google";
 import "./globals.css";
 import { SiteChrome } from "@/components/site-chrome";
+import { organization } from "@/lib/site-data";
 
 const displayFont = Libre_Baskerville({
   variable: "--font-display",
@@ -15,8 +16,11 @@ const bodyFont = Manrope({
   weight: ["400", "500", "600", "700", "800"],
 });
 
+const siteUrl = organization.domain.replace(/\/+$/, "");
+const googleSiteVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.equitybridgefoundation.org"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Equity Bridge Foundation",
     template: "%s | Equity Bridge Foundation",
@@ -34,7 +38,8 @@ export const metadata: Metadata = {
     title: "Equity Bridge Foundation",
     description:
       "Bridging the Gap Between Rights and Justice.",
-    url: "https://www.equitybridgefoundation.org",
+    url: siteUrl,
+    siteName: "Equity Bridge Foundation",
     type: "website",
     locale: "en_GH",
   },
@@ -43,6 +48,9 @@ export const metadata: Metadata = {
     title: "Equity Bridge Foundation",
     description: "Bridging the Gap Between Rights and Justice.",
   },
+  ...(googleSiteVerification
+    ? { verification: { google: googleSiteVerification } }
+    : {}),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
