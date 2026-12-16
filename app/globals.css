@@ -976,25 +976,25 @@ main {
   pointer-events: none;
 }
 
-/* Soft centered ivory readability veil so the centered headline stays crisp over the centered gavel */
+/* Soft centered ivory readability veil so headline stays crisp while brass scales, books, and gavel remain vivid */
 .hero-gavel-overlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
     radial-gradient(
-      ellipse 44% 36% at 50% 44%,
-      hsl(42 36% 98% / 0.56) 0%,
-      hsl(42 32% 97% / 0.34) 55%,
-      hsl(42 28% 96% / 0.08) 82%,
+      ellipse 46% 38% at 50% 45%,
+      hsl(42 36% 98% / 0.48) 0%,
+      hsl(42 32% 97% / 0.28) 56%,
+      hsl(42 28% 96% / 0.06) 84%,
       transparent 100%
     ),
     linear-gradient(
       180deg,
-      hsl(42 35% 98% / 0.28) 0%,
-      transparent 20%,
-      transparent 82%,
-      hsl(42 22% 94% / 0.36) 100%
+      hsl(42 35% 98% / 0.22) 0%,
+      transparent 18%,
+      transparent 84%,
+      hsl(42 22% 94% / 0.32) 100%
     );
 }
 
